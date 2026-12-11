@@ -11,7 +11,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // API routes
-app.use('/api/products', require('./routes/product'));
+app.use('/api/products', require('./routes/products'));
 // Test route to confirm the server works
 app.get('/', (req, res) => {
   res.send('Product Catalog API is running');
