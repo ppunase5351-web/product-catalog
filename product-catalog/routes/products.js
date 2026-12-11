@@ -58,4 +58,64 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// Escape special characters so user input is treated as plain text in a regex
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// READ ALL with search, filter and sort – GET /api/products
+router.get('/', async (req, res) => {
+  try {
+    const { search, category, minPrice, maxPrice, inStock, sort } = req.query;
+    const filter = {};   // starts empty = return everything
+
+    // Search by name (partial match, case-insensitive)
+    if (search) {
+      filter.name = { $regex: escapeRegex(search), $options: 'i' };
+    }
+
+    // Filter by exact category
+    if (category) {
+      filter.category = category;
+    }
+
+    // Filter by price range
+    if (minPrice || maxPrice) {
+      filter.price = {};
+      if (minPrice) filter.price.$gte = Number(minPrice);  // greater than or equal
+      if (maxPrice) filter.price.$lte = Number(maxPrice);  // less than or equal
+    }
+
+    // Only products with stock
+    if (inStock === 'true') {
+      filter.stock = { $gt: 0 };
+    }
+
+    // Sorting options
+    const sortOptions = {
+      price_asc:  { price: 1 },
+      price_desc: { price: -1 },
+      name:       { name: 1 },
+      newest:     { createdAt: -1 }
+    };
+    const sortBy = sortOptions[sort] || sortOptions.newest;
+
+    const products = await Product.find(filter).sort(sortBy);
+    res.json(products);
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// List of unique categories – GET /api/products/categories
+// MUST be above the "/:id" route
+router.get('/categories', async (req, res) => {
+  try {
+    const categories = await Product.distinct('category');
+    res.json(categories.sort());
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 module.exports = router;
