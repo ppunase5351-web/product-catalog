@@ -1,0 +1,312 @@
+@use "sass:color";
+
+// ===== Variables =====
+$primary: #2f5d8a;
+$primary-dark: color.adjust($primary, $lightness: -10%);
+$text: #1f2d3d;
+$muted: #6c757d;
+$page-bg: #f4f6f8;
+$border: #dfe3e8;
+$success: #2e7d32;
+$danger: #c62828;
+$radius: 6px;
+$breakpoint-md: 768px;
+
+// ===== Mixins =====
+@mixin card-shadow {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+// ===== Layout =====
+body {
+  background: $page-bg;
+  color: $text;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;        // footer stays at the bottom
+}
+
+main {
+  flex: 1;
+}
+
+[v-cloak] {
+  display: none;            // hide {{ }} until Vue is ready
+}
+
+// ===== Buttons =====
+.btn-primary {
+  background: $primary;
+  border-color: $primary;
+
+  &:hover,
+  &:focus {
+    background: $primary-dark;
+    border-color: $primary-dark;
+  }
+}
+
+.btn-outline-primary {
+  color: $primary;
+  border-color: $primary;
+
+  &:hover {
+    background: $primary;
+    border-color: $primary;
+  }
+}
+
+a {
+  color: $primary;
+}
+
+// ===== Navbar =====
+.site-navbar {
+  background: #fff;
+  border-bottom: 1px solid $border;
+  @include card-shadow;
+
+  .navbar-brand {
+    font-weight: 700;
+    color: $primary;
+  }
+
+  .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid $primary;
+  }
+
+  .search-form {
+    @include mobile {
+      margin: 0.75rem 0;    // spacing when the menu is stacked
+    }
+  }
+}
+
+// ===== Breadcrumb =====
+.breadcrumb {
+  background: transparent;
+  padding: 0.75rem 0 0;
+  font-size: 0.875rem;
+}
+
+// ===== Home page =====
+.hero {
+  background: linear-gradient(120deg, $primary, color.adjust($primary, $lightness: 15%));
+  color: #fff;
+  border-radius: $radius;
+  padding: 2.5rem 2rem;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-weight: 700;
+  }
+
+  @include mobile {
+    padding: 1.5rem 1rem;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.sidebar {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 1rem;
+  @include card-shadow;
+
+  .category-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0.3rem 0.5rem;
+    border-radius: $radius;
+    color: $text;
+
+    &:hover {
+      background: $page-bg;
+    }
+
+    &.active {
+      background: $primary;
+      color: #fff;
+    }
+  }
+}
+
+.product-card {
+  border: 1px solid $border;
+  border-radius: $radius;
+  @include card-shadow;
+  transition: transform 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  .card-img-top {
+    height: 180px;
+    object-fit: cover;
+    background: $page-bg;
+  }
+
+  .price {
+    font-weight: 700;
+  }
+}
+
+.stock {
+  font-size: 0.85rem;
+
+  &.in {
+    color: $success;
+  }
+
+  &.out {
+    color: $danger;
+  }
+}
+
+.cta-box {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 1.25rem;
+  @include card-shadow;
+}
+
+// ===== Forms (register, login, contact) =====
+.form-panel {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 2rem;
+  @include card-shadow;
+
+  @include mobile {
+    padding: 1.25rem;
+  }
+}
+
+.brand-panel {
+  background: linear-gradient(160deg, $primary, $primary-dark);
+  color: #fff;
+  border-radius: $radius;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+}
+
+// The dashed "validation messages" box from the wireframes
+.message-box {
+  border: 1px dashed $muted;
+  border-radius: $radius;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  &.error {
+    border-color: $danger;
+    color: $danger;
+    background: color.adjust($danger, $lightness: 52%);
+  }
+
+  &.success {
+    border-color: $success;
+    color: $success;
+    background: color.adjust($success, $lightness: 60%);
+  }
+}
+
+.map-box {
+  background: $border;
+  border-radius: $radius;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $muted;
+}
+
+// ===== Admin =====
+.admin-table {
+  background: #fff;
+
+  td,
+  th {
+    vertical-align: middle;
+  }
+
+  .message-cell {
+    max-width: 320px;
+    white-space: pre-wrap;
+  }
+}
+
+// ===== Footer =====
+.site-footer {
+  background: #fff;
+  border-top: 1px solid $border;
+  font-size: 0.875rem;
+  color: $muted;
+
+  a {
+    color: $text;
+  }
+
+  .share-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid $border;
+    border-radius: $radius;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-left: 0.25rem;
+  }
+}
+
+// ===== Bootstrap color overrides (pagination, slider) =====
+.page-item.active .page-link {
+  background: $primary;
+  border-color: $primary;
+}
+
+.page-link {
+  color: $primary;
+}
+
+.custom-range::-webkit-slider-thumb {
+  background: $primary;
+}
+
+.custom-range::-moz-range-thumb {
+  background: $primary;
+}
+
+.nav-tabs .nav-link {
+  background: none;
+  color: $text;
+}

@@ -1,71 +1,14 @@
-const { isAdmin } = require('../middleware/auth');
 const express = require('express');
 const router = express.Router();
-const Product = require('../models/product');
-
-
-// READ ALL – GET /api/products
-router.get('/', async (req, res) => {
-  try {
-    const products = await Product.find().sort({ createdAt: -1 }); // newest first
-    res.json(products);
-  } catch (err) {
-    res.status(500).json({ error: 'Server error' });
-  }
-});
-
-// READ ONE – GET /api/products/:id
-router.get('/:id', async (req, res) => {
-  try {
-    const product = await Product.findById(req.params.id);
-    if (!product) return res.status(404).json({ error: 'Product not found' });
-    res.json(product);
-  } catch (err) {
-    res.status(400).json({ error: 'Invalid product ID' });
-  }
-});
-
-// CREATE – POST /api/products
-router.post('/', isAdmin, async (req, res) => {
-  try {
-    const product = await Product.create(req.body);
-    res.status(201).json(product);              // 201 = Created
-  } catch (err) {
-    res.status(400).json({ error: err.message }); // validation errors
-  }
-});
-
-// UPDATE – PUT /api/products/:id
-router.put('/:id', isAdmin, async (req, res) => {
-  try {
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,           // return the updated document
-      runValidators: true  // apply schema rules on update too
-    });
-    if (!product) return res.status(404).json({ error: 'Product not found' });
-    res.json(product);
-  } catch (err) {
-    res.status(400).json({ error: err.message });
-  }
-});
-
-// DELETE – DELETE /api/products/:id
-router.delete('/:id', isAdmin, async (req, res) => {
-  try {
-    const product = await Product.findByIdAndDelete(req.params.id);
-    if (!product) return res.status(404).json({ error: 'Product not found' });
-    res.json({ message: 'Product deleted' });
-  } catch (err) {
-    res.status(400).json({ error: 'Invalid product ID' });
-  }
-});
+const Product = require('../models/Product');
+const { isAdmin } = require('../middleware/auth');
 
 // Escape special characters so user input is treated as plain text in a regex
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-// READ ALL with search, filter and sort – GET /api/products
+// READ ALL with search, filter, sort and pagination – GET /api/products
 router.get('/', async (req, res) => {
   try {
     const { search, category, minPrice, maxPrice, inStock, sort, page, limit } = req.query;
@@ -102,8 +45,8 @@ router.get('/', async (req, res) => {
     };
     const sortBy = sortOptions[sort] || sortOptions.newest;
 
-       // Pagination
-    const pageNum = Math.max(1, parseInt(page) || 1);              // at least page 1
+    // Pagination
+    const pageNum = Math.max(1, parseInt(page) || 1);                // at least page 1
     const perPage = Math.min(50, Math.max(1, parseInt(limit) || 9)); // 1–50, default 9
 
     const [products, total] = await Promise.all([
@@ -133,6 +76,52 @@ router.get('/categories', async (req, res) => {
     res.json(categories.sort());
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// READ ONE – GET /api/products/:id
+router.get('/:id', async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) return res.status(404).json({ error: 'Product not found' });
+    res.json(product);
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid product ID' });
+  }
+});
+
+// CREATE – POST /api/products (admin only)
+router.post('/', isAdmin, async (req, res) => {
+  try {
+    const product = await Product.create(req.body);
+    res.status(201).json(product);              // 201 = Created
+  } catch (err) {
+    res.status(400).json({ error: err.message }); // validation errors
+  }
+});
+
+// UPDATE – PUT /api/products/:id (admin only)
+router.put('/:id', isAdmin, async (req, res) => {
+  try {
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+      returnDocument: 'after',  // return the updated document
+      runValidators: true  // apply schema rules on update too
+    });
+    if (!product) return res.status(404).json({ error: 'Product not found' });
+    res.json(product);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// DELETE – DELETE /api/products/:id (admin only)
+router.delete('/:id', isAdmin, async (req, res) => {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) return res.status(404).json({ error: 'Product not found' });
+    res.json({ message: 'Product deleted' });
+  } catch (err) {
+    res.status(400).json({ error: 'Invalid product ID' });
   }
 });
 

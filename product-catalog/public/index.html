@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalog</title>
+  <meta name="theme-color" content="#2f5d8a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <app-navbar active="home"></app-navbar>
+
+    <main class="container">
+      <app-breadcrumb></app-breadcrumb>
+
+      <!-- Hero banner -->
+      <section class="hero">
+        <h1>New arrivals every week</h1>
+        <p class="mb-0">Browse our catalog, compare prices and ask us anything about a product.</p>
+      </section>
+
+      <div class="row">
+        <!-- Sidebar: categories + filters -->
+        <aside class="col-md-4 col-lg-3 mb-4" id="categories">
+          <div class="sidebar">
+            <h2 class="h6 font-weight-bold">Categories</h2>
+            <button class="category-link" :class="{ active: !filters.category }"
+                    @click="selectCategory('')">All products</button>
+            <button v-for="c in categories" :key="c" class="category-link"
+                    :class="{ active: filters.category === c }"
+                    @click="selectCategory(c)">{{ c }}</button>
+
+            <hr>
+
+            <h2 class="h6 font-weight-bold">Filter by price</h2>
+            <label for="maxPrice" class="small mb-1">Up to <strong>${{ filters.maxPrice }}</strong></label>
+            <input id="maxPrice" type="range" class="custom-range" min="0" max="500" step="10"
+                   v-model.number="filters.maxPrice">
+            <div class="d-flex justify-content-between small text-muted mb-2">
+              <span>$0</span><span>$500</span>
+            </div>
+
+            <div class="custom-control custom-checkbox mb-3">
+              <input type="checkbox" class="custom-control-input" id="inStock" v-model="filters.inStock">
+              <label class="custom-control-label" for="inStock">In stock only</label>
+            </div>
+
+            <button class="btn btn-primary btn-block" @click="applyFilters">Apply filters</button>
+            <button class="btn btn-link btn-sm btn-block" @click="resetFilters">Reset</button>
+          </div>
+        </aside>
+
+        <!-- Product catalog -->
+        <section class="col-md-8 col-lg-9" id="catalog">
+          <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
+            <div>
+              <h1 class="h3 mb-0">Product Catalog</h1>
+              <p class="text-muted mb-0">
+                <span v-if="filters.search">Results for "{{ filters.search }}" ·
+                  <a href="/">clear search</a> · </span>
+                {{ total }} product{{ total === 1 ? '' : 's' }}
+              </p>
+            </div>
+            <div class="form-inline mt-2 mt-sm-0">
+              <label for="sort" class="small mr-2">Sort by</label>
+              <select id="sort" class="custom-select custom-select-sm" v-model="filters.sort" @change="applyFilters">
+                <option value="newest">Newest</option>
+                <option value="price_asc">Price: low to high</option>
+                <option value="price_desc">Price: high to low</option>
+                <option value="name">Name</option>
+              </select>
+            </div>
+          </div>
+
+          <div v-if="loading" class="text-center text-muted py-5">Loading products...</div>
+          <div v-else-if="error" class="message-box error">{{ error }}</div>
+          <div v-else-if="products.length === 0" class="text-center text-muted py-5">
+            No products match your filters.
+          </div>
+
+          <div v-else class="row">
+            <div v-for="p in products" :key="p._id" class="col-sm-6 col-lg-4 mb-4">
+              <div class="card product-card h-100">
+                <img :src="p.imageUrl" class="card-img-top" :alt="p.name"
+                     @error="$event.target.src = '/images/placeholder.png'">
+                <div class="card-body d-flex flex-column">
+                  <h3 class="h6 card-title mb-1">{{ p.name }}</h3>
+                  <p class="small text-muted mb-2">{{ p.category }}</p>
+                  <p class="mb-3">
+                    <span class="price">${{ p.price.toFixed(2) }}</span>
+                    <span class="text-muted"> | </span>
+                    <span class="stock" :class="p.inStock ? 'in' : 'out'">
+                      {{ p.inStock ? 'In stock' : 'Out of stock' }}
+                    </span>
+                  </p>
+                  <div class="mt-auto d-flex">
+                    <button class="btn btn-outline-primary btn-sm flex-fill mr-2" @click="viewProduct(p)">View</button>
+                    <a class="btn btn-primary btn-sm flex-fill" :href="'/contact?product=' + p._id">Inquire</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <nav v-if="pages > 1" aria-label="Product pages">
+            <ul class="pagination justify-content-center">
+              <li class="page-item" :class="{ disabled: page === 1 }">
+                <button class="page-link" @click="goToPage(page - 1)" aria-label="Previous">&lsaquo;</button>
+              </li>
+              <li v-for="n in pages" :key="n" class="page-item" :class="{ active: n === page }">
+                <button class="page-link" @click="goToPage(n)">{{ n }}</button>
+              </li>
+              <li class="page-item" :class="{ disabled: page === pages }">
+                <button class="page-link" @click="goToPage(page + 1)" aria-label="Next">&rsaquo;</button>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Call to action -->
+          <div class="cta-box d-flex flex-wrap justify-content-between align-items-center mt-2">
+            <div class="mr-3">
+              <h2 class="h5 mb-1">Have a question about a product?</h2>
+              <p class="text-muted mb-0">Send us an inquiry and we will reply by email.</p>
+            </div>
+            <a href="/contact" class="btn btn-primary mt-2 mt-md-0">Contact us</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Product details modal (opened with jQuery) -->
+      <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content" v-if="selected">
+            <div class="modal-header">
+              <h5 class="modal-title" id="productModalTitle">{{ selected.name }}</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <img :src="selected.imageUrl" class="img-fluid rounded mb-3" :alt="selected.name"
+                   @error="$event.target.src = '/images/placeholder.png'">
+              <p class="mb-1"><strong>${{ selected.price.toFixed(2) }}</strong> · {{ selected.category }}</p>
+              <p class="stock mb-2" :class="selected.inStock ? 'in' : 'out'">
+                {{ selected.inStock ? selected.stock + ' in stock' : 'Out of stock' }}
+              </p>
+              <p class="mb-0">{{ selected.description || 'No description yet.' }}</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Close</button>
+              <a class="btn btn-primary" :href="'/contact?product=' + selected._id">Inquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+
+  <!-- Order matters: jQuery → Bootstrap JS → Vue → our files -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js" crossorigin="anonymous"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/pwa.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

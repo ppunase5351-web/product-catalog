@@ -22,8 +22,8 @@ const inquirySchema = new mongoose.Schema(
       maxlength: 1000
     },
     product: {
-      type: mongoose.Schema.Types.ObjectId,   // stores a product's _id
-      ref: 'Product',                          // which model it points to
+      type: mongoose.Schema.Types.ObjectId,   // stores a product's _id (optional)
+      ref: 'Product'                           // which model it points to
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,

@@ -6,11 +6,12 @@ const User = require('../models/User');
 // SIGNUP – POST /api/auth/signup
 router.post('/signup', async (req, res) => {
   try {
-    const { name, email, password, confirmPassword } = req.body;
+    const { name, email, password, confirmPassword } = req.body;   // role is NOT taken from the body
 
     if (password !== confirmPassword) {
       return res.status(400).json({ error: 'Passwords do not match' });
     }
+
     const existing = await User.findOne({ email: (email || '').toLowerCase() });
     if (existing) {
       return res.status(409).json({ error: 'Email is already registered' }); // 409 = Conflict
@@ -34,7 +35,7 @@ router.post('/login', (req, res, next) => {
     if (err) return next(err);
     if (!user) return res.status(401).json({ error: info.message }); // 401 = Unauthorized
 
-        req.login(user, err => {
+    req.login(user, err => {
       if (err) return next(err);
 
       if (req.body.remember) {
