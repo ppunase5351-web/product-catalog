@@ -1,0 +1,60 @@
+const express = require('express');
+const passport = require('passport');
+const router = express.Router();
+const User = require('../models/User');
+
+// SIGNUP – POST /api/auth/signup
+router.post('/signup', async (req, res) => {
+  try {
+    const { name, email, password } = req.body;   // role is NOT taken from the body
+
+    const existing = await User.findOne({ email: (email || '').toLowerCase() });
+    if (existing) {
+      return res.status(409).json({ error: 'Email is already registered' }); // 409 = Conflict
+    }
+
+    const user = await User.create({ name, email, password }); // always role "user"
+
+    // Log the new user in right away
+    req.login(user, err => {
+      if (err) return res.status(500).json({ error: 'Login after signup failed' });
+      res.status(201).json({ message: 'Signup successful', user });
+    });
+  } catch (err) {
+    res.status(400).json({ error: err.message });  // validation errors
+  }
+});
+
+// LOGIN – POST /api/auth/login
+router.post('/login', (req, res, next) => {
+  passport.authenticate('local', (err, user, info) => {
+    if (err) return next(err);
+    if (!user) return res.status(401).json({ error: info.message }); // 401 = Unauthorized
+
+    req.login(user, err => {
+      if (err) return next(err);
+      res.json({ message: 'Login successful', user });
+    });
+  })(req, res, next);
+});
+
+// LOGOUT – POST /api/auth/logout
+router.post('/logout', (req, res, next) => {
+  req.logout(err => {
+    if (err) return next(err);
+    req.session.destroy(() => {
+      res.clearCookie('catalog.sid');            // remove the cookie from the browser
+      res.json({ message: 'Logged out' });
+    });
+  });
+});
+
+// CURRENT USER – GET /api/auth/me
+router.get('/me', (req, res) => {
+  if (!req.isAuthenticated()) {
+    return res.status(401).json({ error: 'Not logged in' });
+  }
+  res.json({ user: req.user });
+});
+
+module.exports = router;
