@@ -3,10 +3,7 @@ const express = require('express');
 const router = express.Router();
 const Product = require('../models/product');
 
-router.post('/', isAdmin, async (req, res) => {        // CREATE
-router.put('/:id', isAdmin, async (req, res) => {      // UPDATE
-router.delete('/:id', isAdmin, async (req, res) => {   // DELETE
-  
+
 // READ ALL – GET /api/products
 router.get('/', async (req, res) => {
   try {
@@ -29,7 +26,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // CREATE – POST /api/products
-router.post('/', async (req, res) => {
+router.post('/', isAdmin, async (req, res) => {
   try {
     const product = await Product.create(req.body);
     res.status(201).json(product);              // 201 = Created
@@ -39,7 +36,7 @@ router.post('/', async (req, res) => {
 });
 
 // UPDATE – PUT /api/products/:id
-router.put('/:id', async (req, res) => {
+router.put('/:id', isAdmin, async (req, res) => {
   try {
     const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
       new: true,           // return the updated document
@@ -53,7 +50,7 @@ router.put('/:id', async (req, res) => {
 });
 
 // DELETE – DELETE /api/products/:id
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', isAdmin, async (req, res) => {
   try {
     const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) return res.status(404).json({ error: 'Product not found' });
