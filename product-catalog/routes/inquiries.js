@@ -19,8 +19,8 @@ const inquiryRules = [
     .trim()
     .notEmpty().withMessage('Message is required')
     .isLength({ min: 10, max: 1000 }).withMessage('Message must be 10 to 1000 characters'),
-  body('product')
-    .notEmpty().withMessage('Product is required')
+   body('product')
+    .optional({ values: 'falsy' })        // empty or missing is OK
     .isMongoId().withMessage('Invalid product')
 ];
 
@@ -34,15 +34,17 @@ router.post('/', inquiryRules, async (req, res) => {
   }
 
   try {
-    const { name, email, message, product } = req.body;
+       const { name, email, message } = req.body;
+    const product = req.body.product || undefined;   // "" becomes no product
 
-    // 2. Make sure the product really exists
-    const exists = await Product.exists({ _id: product });
-    if (!exists) {
-      return res.status(404).json({ error: 'Product not found' });
+    // If a product was chosen, make sure it exists
+    if (product) {
+      const exists = await Product.exists({ _id: product });
+      if (!exists) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
     }
 
-    // 3. Save, linking the user if logged in
     const inquiry = await Inquiry.create({
       name,
       email,

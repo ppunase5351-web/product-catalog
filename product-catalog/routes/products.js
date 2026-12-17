@@ -68,7 +68,7 @@ function escapeRegex(text) {
 // READ ALL with search, filter and sort – GET /api/products
 router.get('/', async (req, res) => {
   try {
-    const { search, category, minPrice, maxPrice, inStock, sort } = req.query;
+    const { search, category, minPrice, maxPrice, inStock, sort, page, limit } = req.query;
     const filter = {};   // starts empty = return everything
 
     // Search by name (partial match, case-insensitive)
@@ -102,8 +102,24 @@ router.get('/', async (req, res) => {
     };
     const sortBy = sortOptions[sort] || sortOptions.newest;
 
-    const products = await Product.find(filter).sort(sortBy);
-    res.json(products);
+       // Pagination
+    const pageNum = Math.max(1, parseInt(page) || 1);              // at least page 1
+    const perPage = Math.min(50, Math.max(1, parseInt(limit) || 9)); // 1–50, default 9
+
+    const [products, total] = await Promise.all([
+      Product.find(filter)
+        .sort(sortBy)
+        .skip((pageNum - 1) * perPage)   // skip earlier pages
+        .limit(perPage),                 // take one page
+      Product.countDocuments(filter)     // total matches, for page numbers
+    ]);
+
+    res.json({
+      products,
+      total,
+      page: pageNum,
+      pages: Math.ceil(total / perPage) || 1
+    });
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
   }

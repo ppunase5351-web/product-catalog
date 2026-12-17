@@ -24,7 +24,6 @@ const inquirySchema = new mongoose.Schema(
     product: {
       type: mongoose.Schema.Types.ObjectId,   // stores a product's _id
       ref: 'Product',                          // which model it points to
-      required: true
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,
