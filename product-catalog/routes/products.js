@@ -1,7 +1,12 @@
+const { isAdmin } = require('../middleware/auth');
 const express = require('express');
 const router = express.Router();
 const Product = require('../models/product');
 
+router.post('/', isAdmin, async (req, res) => {        // CREATE
+router.put('/:id', isAdmin, async (req, res) => {      // UPDATE
+router.delete('/:id', isAdmin, async (req, res) => {   // DELETE
+  
 // READ ALL – GET /api/products
 router.get('/', async (req, res) => {
   try {
