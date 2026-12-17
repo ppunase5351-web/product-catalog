@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product Catalog</title>
-  <meta name="theme-color" content="#2f5d8a">
+  <meta name="theme-color" content="#0f766e">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="/images/icon-192.png">
   <link rel="apple-touch-icon" href="/images/icon-192.png">
@@ -26,7 +26,7 @@
 
       <div class="row">
         <!-- Sidebar: categories + filters -->
-        <aside class="col-md-4 col-lg-3 mb-4" id="categories">
+        <aside class="col-md-4 col-lg-3 col-xl-2 mb-4" id="categories">
           <div class="sidebar">
             <h2 class="h6 font-weight-bold">Categories</h2>
             <button class="category-link" :class="{ active: !filters.category }"
@@ -56,7 +56,7 @@
         </aside>
 
         <!-- Product catalog -->
-        <section class="col-md-8 col-lg-9" id="catalog">
+        <section class="col-md-8 col-lg-9 col-xl-10" id="catalog">
           <div class="d-flex flex-wrap justify-content-between align-items-end mb-3">
             <div>
               <h1 class="h3 mb-0">Product Catalog</h1>
@@ -84,7 +84,7 @@
           </div>
 
           <div v-else class="row">
-            <div v-for="p in products" :key="p._id" class="col-sm-6 col-lg-4 mb-4">
+            <div v-for="p in products" :key="p._id" class="col-sm-6 col-lg-4 col-xl-3 mb-4">
               <div class="card product-card h-100">
                 <img :src="p.imageUrl" class="card-img-top" :alt="p.name"
                      @error="$event.target.src = '/images/placeholder.png'">

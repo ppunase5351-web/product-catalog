@@ -1,7 +1,7 @@
 @use "sass:color";
 
 // ===== Variables =====
-$primary: #2f5d8a;
+$primary: #0f766e;
 $primary-dark: color.adjust($primary, $lightness: -10%);
 $text: #1f2d3d;
 $muted: #6c757d;
@@ -309,4 +309,15 @@ a {
 .nav-tabs .nav-link {
   background: none;
   color: $text;
+}
+
+// ===== Use the full width on desktop screens =====
+@media (min-width: 1200px) {
+  .container {
+    max-width: 96%;
+  }
+}
+
+.btn-link {
+  color: $primary;
 }

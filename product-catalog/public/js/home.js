@@ -38,7 +38,7 @@ const app = Vue.createApp({
       this.loading = true;
       this.error = '';
 
-      const query = new URLSearchParams({ page: this.page, limit: 9, sort: this.filters.sort });
+      const query = new URLSearchParams({ page: this.page, limit: 12, sort: this.filters.sort });
       if (this.filters.search) query.set('search', this.filters.search);
       if (this.filters.category) query.set('category', this.filters.category);
       if (this.filters.maxPrice < 500) query.set('maxPrice', this.filters.maxPrice);

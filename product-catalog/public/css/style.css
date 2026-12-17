@@ -18,25 +18,25 @@ main {
 }
 
 .btn-primary {
-  background: #2f5d8a;
-  border-color: #2f5d8a;
+  background: #0f766e;
+  border-color: #0f766e;
 }
 .btn-primary:hover, .btn-primary:focus {
-  background: rgb(13.3502914679%, 26.4165341812%, 39.1987281399%);
-  border-color: rgb(13.3502914679%, 26.4165341812%, 39.1987281399%);
+  background: rgb(3.6267138434%, 28.5301489017%, 26.5959015185%);
+  border-color: rgb(3.6267138434%, 28.5301489017%, 26.5959015185%);
 }
 
 .btn-outline-primary {
-  color: #2f5d8a;
-  border-color: #2f5d8a;
+  color: #0f766e;
+  border-color: #0f766e;
 }
 .btn-outline-primary:hover {
-  background: #2f5d8a;
-  border-color: #2f5d8a;
+  background: #0f766e;
+  border-color: #0f766e;
 }
 
 a {
-  color: #2f5d8a;
+  color: #0f766e;
 }
 
 .site-navbar {
@@ -46,11 +46,11 @@ a {
 }
 .site-navbar .navbar-brand {
   font-weight: 700;
-  color: #2f5d8a;
+  color: #0f766e;
 }
 .site-navbar .nav-link.active {
   font-weight: 600;
-  border-bottom: 2px solid #2f5d8a;
+  border-bottom: 2px solid #0f766e;
 }
 @media (max-width: 768px) {
   .site-navbar .search-form {
@@ -65,7 +65,7 @@ a {
 }
 
 .hero {
-  background: linear-gradient(120deg, #2f5d8a, rgb(27.306836248%, 51.537890832%, 75.2421833598%));
+  background: linear-gradient(120deg, #0f766e, rgb(9.2658115878%, 72.8910511573%, 67.9492849771%));
   color: #fff;
   border-radius: 6px;
   padding: 2.5rem 2rem;
@@ -104,7 +104,7 @@ a {
   background: #f4f6f8;
 }
 .sidebar .category-link.active {
-  background: #2f5d8a;
+  background: #0f766e;
   color: #fff;
 }
 
@@ -158,7 +158,7 @@ a {
 }
 
 .brand-panel {
-  background: linear-gradient(160deg, #2f5d8a, rgb(13.3502914679%, 26.4165341812%, 39.1987281399%));
+  background: linear-gradient(160deg, #0f766e, rgb(3.6267138434%, 28.5301489017%, 26.5959015185%));
   color: #fff;
   border-radius: 6px;
   min-height: 100%;
@@ -234,23 +234,32 @@ a {
 }
 
 .page-item.active .page-link {
-  background: #2f5d8a;
-  border-color: #2f5d8a;
+  background: #0f766e;
+  border-color: #0f766e;
 }
 
 .page-link {
-  color: #2f5d8a;
+  color: #0f766e;
 }
 
 .custom-range::-webkit-slider-thumb {
-  background: #2f5d8a;
+  background: #0f766e;
 }
 
 .custom-range::-moz-range-thumb {
-  background: #2f5d8a;
+  background: #0f766e;
 }
 
 .nav-tabs .nav-link {
   background: none;
   color: #1f2d3d;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 96%;
+  }
+}
+.btn-link {
+  color: #0f766e;
 }
