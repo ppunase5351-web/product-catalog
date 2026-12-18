@@ -3,7 +3,7 @@ const { body, validationResult } = require('express-validator');
 const router = express.Router();
 const Inquiry = require('../models/Inquiry');
 const Product = require('../models/Product');
-const { isAdmin } = require('../middleware/auth');
+const { isAdmin, isAuthenticated } = require('../middleware/auth');
 
 // Validation rules for the inquiry form
 const inquiryRules = [
@@ -19,7 +19,7 @@ const inquiryRules = [
     .trim()
     .notEmpty().withMessage('Message is required')
     .isLength({ min: 10, max: 1000 }).withMessage('Message must be 10 to 1000 characters'),
-   body('product')
+  body('product')
     .optional({ values: 'falsy' })        // empty or missing is OK
     .isMongoId().withMessage('Invalid product')
 ];
@@ -34,10 +34,10 @@ router.post('/', inquiryRules, async (req, res) => {
   }
 
   try {
-       const { name, email, message } = req.body;
+    const { name, email, message } = req.body;
     const product = req.body.product || undefined;   // "" becomes no product
 
-    // If a product was chosen, make sure it exists
+    // 2. If a product was chosen, make sure it exists
     if (product) {
       const exists = await Product.exists({ _id: product });
       if (!exists) {
@@ -45,6 +45,7 @@ router.post('/', inquiryRules, async (req, res) => {
       }
     }
 
+    // 3. Save, linking the user if logged in
     const inquiry = await Inquiry.create({
       name,
       email,
@@ -54,6 +55,19 @@ router.post('/', inquiryRules, async (req, res) => {
     });
 
     res.status(201).json({ message: 'Inquiry sent. We will contact you soon.', inquiry });
+  } catch (err) {
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// MY INQUIRIES – GET /api/inquiries/mine (logged-in user)
+// Only the inquiries this user sent while logged in
+router.get('/mine', isAuthenticated, async (req, res) => {
+  try {
+    const inquiries = await Inquiry.find({ user: req.user._id })
+      .populate('product', 'name price category')
+      .sort({ createdAt: -1 });
+    res.json(inquiries);
   } catch (err) {
     res.status(500).json({ error: 'Server error' });
   }

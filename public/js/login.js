@@ -30,8 +30,8 @@ const app = Vue.createApp({
       this.submitting = true;
       try {
         const data = await api('/api/auth/login', { method: 'POST', body: this.form });
-        // Admins go straight to the admin page
-        window.location.href = data.user.role === 'admin' ? '/admin' : '/';
+        // Admins go to the admin page, users to their dashboard
+        window.location.href = data.user.role === 'admin' ? '/admin' : '/dashboard';
       } catch (err) {
         this.errors = [err.message];          // "Invalid email or password"
         this.invalid = { email: true, password: true };

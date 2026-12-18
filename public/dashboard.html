@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Inquiries | Product Catalog</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/images/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <app-navbar active="dashboard" @user-loaded="loadDashboard"></app-navbar>
+
+    <main class="container">
+      <app-breadcrumb page="My Inquiries"></app-breadcrumb>
+
+      <div v-if="checking" class="text-center text-muted py-5">Loading your dashboard...</div>
+
+      <!-- Not logged in -->
+      <div v-else-if="!user" class="form-panel my-4 text-center">
+        <h1 class="h4">Please log in</h1>
+        <p class="text-muted">Log in to see the inquiries you have sent.</p>
+        <a href="/login" class="btn btn-primary">Login</a>
+      </div>
+
+      <!-- Logged in -->
+      <div v-else class="row">
+        <!-- Account details -->
+        <aside class="col-md-4 col-lg-3 mb-4">
+          <div class="sidebar">
+            <h2 class="h6 font-weight-bold">My account</h2>
+            <p class="mb-1"><strong>{{ user.name }}</strong></p>
+            <p class="mb-1 text-muted small">{{ user.email }}</p>
+            <p class="mb-3 text-muted small">Member since {{ formatDate(user.createdAt) }}</p>
+            <a href="/contact" class="btn btn-primary btn-block">Send a new inquiry</a>
+            <a href="/" class="btn btn-link btn-sm btn-block">Browse products</a>
+          </div>
+        </aside>
+
+        <!-- Inquiries list -->
+        <section class="col-md-8 col-lg-9">
+          <h1 class="h3 mb-1">My Inquiries</h1>
+          <p class="text-muted">
+            {{ inquiries.length }} inquir{{ inquiries.length === 1 ? 'y' : 'ies' }} sent while logged in
+          </p>
+
+          <div v-if="error" class="message-box error">{{ error }}</div>
+
+          <div v-else-if="inquiries.length === 0" class="cta-box text-center">
+            <p class="mb-2">You haven't sent any inquiries yet.</p>
+            <a href="/" class="btn btn-outline-primary btn-sm">Find a product to ask about</a>
+          </div>
+
+          <div v-else>
+            <div v-for="i in inquiries" :key="i._id" class="card product-card mb-3">
+              <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between mb-2">
+                  <h2 class="h6 mb-0">
+                    {{ i.product ? i.product.name : 'General question' }}
+                    <span v-if="i.product" class="text-muted font-weight-normal small"> · {{ i.product.category }}</span>
+                  </h2>
+                  <span class="small text-muted">{{ formatDate(i.createdAt) }}</span>
+                </div>
+                <p class="mb-0 message-cell">{{ i.message }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js" crossorigin="anonymous"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/pwa.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

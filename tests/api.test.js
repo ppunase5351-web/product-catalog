@@ -159,6 +159,19 @@ describe('Inquiries', () => {
     expect(fields).toEqual(expect.arrayContaining(['name', 'email', 'message']));
   });
 
+  test('a user sees only their own inquiries in /mine', async () => {
+    await request(app).get('/api/inquiries/mine').expect(401);   // guest
+
+    const agent = await loginAs(user);
+    await agent.post('/api/inquiries')
+      .send({ name: 'User', email: user.email, message: 'Do you ship to Canada?' })
+      .expect(201);
+
+    const res = await agent.get('/api/inquiries/mine').expect(200);
+    expect(res.body).toHaveLength(1);                     // not the guest's inquiry
+    expect(res.body[0].message).toBe('Do you ship to Canada?');
+  });
+
   test('only admins can list inquiries', async () => {
     await request(app).get('/api/inquiries').expect(401);
     const agent = await loginAs(admin);

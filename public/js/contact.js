@@ -2,6 +2,7 @@ const app = Vue.createApp({
   data() {
     return {
       products: [],
+      user: null,
       form: { name: '', email: '', product: '', message: '' },
       errors: [],
       success: [],
@@ -24,6 +25,7 @@ const app = Vue.createApp({
   methods: {
     // Event from the navbar: fill in name and email for logged-in users
     prefillUser(user) {
+      this.user = user;
       if (user) {
         this.form.name = this.form.name || user.name;
         this.form.email = this.form.email || user.email;
@@ -52,7 +54,7 @@ const app = Vue.createApp({
       this.submitting = true;
       try {
         const data = await api('/api/inquiries', { method: 'POST', body: this.form });
-        this.success = [data.message];
+        this.success = [this.user ? data.message + ' You can see it under My Inquiries.' : data.message];
         this.form.message = '';
         this.form.product = '';
       } catch (err) {

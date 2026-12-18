@@ -44,9 +44,10 @@ const AppNavbar = {
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav mr-auto">
             <li class="nav-item"><a class="nav-link" :class="{ active: active === 'home' }" href="/">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="/#catalog">Products</a></li>
-            <li class="nav-item"><a class="nav-link" href="/#categories">Categories</a></li>
             <li class="nav-item"><a class="nav-link" :class="{ active: active === 'contact' }" href="/contact">Contact</a></li>
+            <li class="nav-item" v-if="user">
+              <a class="nav-link" :class="{ active: active === 'dashboard' }" href="/dashboard">My Inquiries</a>
+            </li>
             <li class="nav-item" v-if="user && user.role === 'admin'">
               <a class="nav-link" :class="{ active: active === 'admin' }" href="/admin">Admin</a>
             </li>

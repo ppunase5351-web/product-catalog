@@ -2,7 +2,7 @@
 // Strategy: "network first, cache as backup" so users always see the latest
 // version when online, and the last saved copy when offline.
 
-const CACHE = 'catalog-v2';   // change the version to refresh saved files
+const CACHE = 'catalog-v3';   // change the version to refresh saved files
 
 // Files saved when the service worker is installed
 const PRECACHE = [
@@ -10,6 +10,7 @@ const PRECACHE = [
   '/login',
   '/register',
   '/contact',
+  '/dashboard',
   '/offline.html',
   '/css/style.css',
   '/js/api.js',
@@ -19,6 +20,7 @@ const PRECACHE = [
   '/js/login.js',
   '/js/register.js',
   '/js/contact.js',
+  '/js/dashboard.js',
   '/images/placeholder.png',
   '/images/icon-192.png',
   '/images/icon-512.png',

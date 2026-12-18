@@ -1268,6 +1268,23 @@
           }
         },
         {
+          "name": "Guest: my inquiries (should be 401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inquiries/mine"
+          }
+        },
+        {
           "name": "Login as admin",
           "event": [
             {
@@ -1292,6 +1309,25 @@
               "mode": "raw",
               "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
             }
+          }
+        },
+        {
+          "name": "Logged in: my inquiries (only own)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns an array', () => pm.expect(pm.response.json()).to.be.an('array'));",
+                  "pm.test('Guest inquiries not included', () => pm.expect(pm.response.json().find(x => x._id === pm.collectionVariables.get('inquiryId'))).to.be.undefined);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inquiries/mine"
           }
         },
         {

@@ -41,7 +41,7 @@ const app = Vue.createApp({
             confirmPassword: this.form.confirmPassword
           }
         });
-        window.location.href = '/';           // logged in automatically after signup
+        window.location.href = '/dashboard';  // logged in automatically after signup
       } catch (err) {
         // Server-side errors (e.g. "Email is already registered")
         this.errors = [err.message];

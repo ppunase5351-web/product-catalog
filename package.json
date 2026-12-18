@@ -8,6 +8,7 @@
     "dev": "nodemon app.js",
     "create-admin": "node scripts/createAdmin.js",
     "seed": "node scripts/seedProducts.js",
+    "seed:users": "node scripts/seedUsers.js",
     "sass": "sass scss/style.scss public/css/style.css --watch",
     "build:css": "sass scss/style.scss public/css/style.css --style=compressed",
     "test": "jest --runInBand"
