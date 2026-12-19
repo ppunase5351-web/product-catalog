@@ -53,7 +53,7 @@ The Postman collection is in `postman/`. Import it into the Postman desktop app 
 
 `/` (catalog), `/register`, `/login`, `/contact`, `/admin` (admins only)
 
-## Deployment (in progress)
+## Deployment (done)
 
 **Plan:** database on MongoDB Atlas, server on Render (HTTPS).
 
@@ -82,4 +82,4 @@ Close the terminal afterwards so local development uses the local database again
 - Session cookies are `secure` and `httpOnly` when `NODE_ENV=production`.
 - Secrets are stored in Render's environment settings, never in GitHub.
 
-**Live URL:** _coming soon_
+**Live URL:** `https://product-catalog-36lo.onrender.com/`
