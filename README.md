@@ -53,16 +53,33 @@ The Postman collection is in `postman/`. Import it into the Postman desktop app 
 
 `/` (catalog), `/register`, `/login`, `/contact`, `/admin` (admins only)
 
-## Deployment (Render + MongoDB Atlas)
+## Deployment (in progress)
 
-1. **Atlas:** create a free cluster, a database user, and under **Network Access** add `0.0.0.0/0` so Render can connect. Copy the connection string and add the database name: `.../productCatalog?retryWrites=true&w=majority`.
-2. **Render:** New → **Web Service** → connect the GitHub repo.
-   - Build command: `npm install`
-   - Start command: `npm start`
-   - Environment variables: `MONGO_URI` (Atlas), `SESSION_SECRET` (long random text), `NODE_ENV=production`
-3. Create the admin and sample products in Atlas from your computer, using the Atlas URI for one command:
-   ```powershell
-   $env:MONGO_URI="your-atlas-uri"; npm run create-admin; npm run seed
-   ```
-   Then **close that terminal**, so `npm run dev` goes back to your local database. Use a stronger `ADMIN_PASSWORD` for the live site.
-4. Open the `https://...onrender.com` URL. Render provides the SSL certificate. In production the app redirects HTTP to HTTPS and sends the session cookie only over HTTPS (`secure: true`).
+**Plan:** database on MongoDB Atlas, server on Render (HTTPS).
+
+### 1. MongoDB Atlas
+1. Create a free M0 cluster.
+2. Add a database user (Database Access).
+3. Network Access: allow `0.0.0.0/0` (Render has no fixed IP).
+4. Copy the connection string and add the database name:
+   `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/productCatalog`
+
+### 2. Load data into Atlas (from your computer)
+Set `MONGO_URI` to the Atlas URI for this terminal only, then run:
+    npm run create-admin
+    npm run seed -- --reset
+    npm run seed:users
+    npm run images-to-db
+Close the terminal afterwards so local development uses the local database again.
+
+### 3. Render
+1. New → Web Service → connect the GitHub repository.
+2. Build command: `npm install` · Start command: `npm start`
+3. Environment variables: `MONGO_URI` (Atlas), `SESSION_SECRET`, `NODE_ENV=production`
+
+### 4. Security in production
+- Render provides HTTPS (SSL). The app redirects HTTP to HTTPS.
+- Session cookies are `secure` and `httpOnly` when `NODE_ENV=production`.
+- Secrets are stored in Render's environment settings, never in GitHub.
+
+**Live URL:** _coming soon_
