@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 24.99,
+    "stock": 15,
+    "description": "Bluetooth mouse with silent clicks and a 12-month battery.",
+    "imageUrl": "/images/products/wireless-mouse.jpg"
+  },
+  {
+    "name": "Noise-Cancelling Headphones",
+    "category": "Electronics",
+    "price": 129.0,
+    "stock": 6,
+    "description": "Over-ear headphones with 30 hours of battery life.",
+    "imageUrl": "/images/products/noise-cancelling-headphones.jpg"
+  },
+  {
+    "name": "USB-C Charger 65W",
+    "category": "Electronics",
+    "price": 39.5,
+    "stock": 0,
+    "description": "Fast charger for laptops, tablets and phones.",
+    "imageUrl": "/images/products/usb-c-charger-65w.jpg"
+  },
+  {
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "price": 89.99,
+    "stock": 9,
+    "description": "Compact keyboard with quiet tactile switches.",
+    "imageUrl": "/images/products/mechanical-keyboard.jpg"
+  },
+  {
+    "name": "27-inch Monitor",
+    "category": "Electronics",
+    "price": 219.0,
+    "stock": 4,
+    "description": "Full HD IPS monitor with thin bezels.",
+    "imageUrl": "/images/products/27-inch-monitor.jpg"
+  },
+  {
+    "name": "Smart Watch",
+    "category": "Electronics",
+    "price": 149.0,
+    "stock": 0,
+    "description": "Fitness tracking, heart-rate monitor and notifications.",
+    "imageUrl": "/images/products/smart-watch.jpg"
+  },
+  {
+    "name": "Cotton T-Shirt",
+    "category": "Clothing",
+    "price": 14.99,
+    "stock": 40,
+    "description": "100% cotton, available in five colors.",
+    "imageUrl": "/images/products/cotton-t-shirt.jpg"
+  },
+  {
+    "name": "Rain Jacket",
+    "category": "Clothing",
+    "price": 79.0,
+    "stock": 8,
+    "description": "Lightweight, waterproof and packable.",
+    "imageUrl": "/images/products/rain-jacket.jpg"
+  },
+  {
+    "name": "Slim-Fit Jeans",
+    "category": "Clothing",
+    "price": 49.99,
+    "stock": 20,
+    "description": "Stretch denim with a modern slim fit.",
+    "imageUrl": "/images/products/slim-fit-jeans.jpg"
+  },
+  {
+    "name": "Wool Sweater",
+    "category": "Clothing",
+    "price": 64.0,
+    "stock": 0,
+    "description": "Warm merino wool sweater for cold days.",
+    "imageUrl": "/images/products/wool-sweater.jpg"
+  },
+  {
+    "name": "Running Shoes",
+    "category": "Clothing",
+    "price": 99.0,
+    "stock": 12,
+    "description": "Cushioned sole for daily runs and walks.",
+    "imageUrl": "/images/products/running-shoes.jpg"
+  },
+  {
+    "name": "Ceramic Plant Pot",
+    "category": "Home & Garden",
+    "price": 18.0,
+    "stock": 22,
+    "description": "Medium pot with drainage hole and saucer.",
+    "imageUrl": "/images/products/ceramic-plant-pot.jpg"
+  },
+  {
+    "name": "LED Desk Lamp",
+    "category": "Home & Garden",
+    "price": 32.0,
+    "stock": 12,
+    "description": "Dimmable lamp with three color temperatures.",
+    "imageUrl": "/images/products/led-desk-lamp.jpg"
+  },
+  {
+    "name": "Garden Tool Set",
+    "category": "Home & Garden",
+    "price": 45.5,
+    "stock": 7,
+    "description": "Trowel, pruner and rake with a carry bag.",
+    "imageUrl": "/images/products/garden-tool-set.jpg"
+  },
+  {
+    "name": "Memory Foam Pillow",
+    "category": "Home & Garden",
+    "price": 29.99,
+    "stock": 0,
+    "description": "Supportive pillow with a washable cover.",
+    "imageUrl": "/images/products/memory-foam-pillow.jpg"
+  },
+  {
+    "name": "Non-Stick Frying Pan",
+    "category": "Home & Garden",
+    "price": 34.0,
+    "stock": 16,
+    "description": "28 cm pan suitable for all stovetops.",
+    "imageUrl": "/images/products/non-stick-frying-pan.jpg"
+  },
+  {
+    "name": "Yoga Mat",
+    "category": "Sports",
+    "price": 25.0,
+    "stock": 18,
+    "description": "Non-slip 6 mm mat with carrying strap.",
+    "imageUrl": "/images/products/yoga-mat.jpg"
+  },
+  {
+    "name": "Adjustable Dumbbells",
+    "category": "Sports",
+    "price": 249.0,
+    "stock": 3,
+    "description": "Pair of dumbbells, 5 to 50 lb each.",
+    "imageUrl": "/images/products/adjustable-dumbbells.jpg"
+  },
+  {
+    "name": "Basketball",
+    "category": "Sports",
+    "price": 27.5,
+    "stock": 25,
+    "description": "Official size and weight, indoor and outdoor.",
+    "imageUrl": "/images/products/basketball.jpg"
+  },
+  {
+    "name": "Water Bottle 1L",
+    "category": "Sports",
+    "price": 12.99,
+    "stock": 50,
+    "description": "Insulated stainless steel, keeps drinks cold for 24 hours.",
+    "imageUrl": "/images/products/water-bottle-1l.jpg"
+  },
+  {
+    "name": "Camping Tent",
+    "category": "Sports",
+    "price": 159.0,
+    "stock": 0,
+    "description": "Two-person tent that sets up in five minutes.",
+    "imageUrl": "/images/products/camping-tent.jpg"
+  },
+  {
+    "name": "JavaScript: The Good Parts",
+    "category": "Books",
+    "price": 29.99,
+    "stock": 9,
+    "description": "A classic guide to writing better JavaScript.",
+    "imageUrl": "/images/products/javascript-the-good-parts.jpg"
+  },
+  {
+    "name": "Mystery Novel Box Set",
+    "category": "Books",
+    "price": 45.0,
+    "stock": 0,
+    "description": "Three best-selling mystery novels.",
+    "imageUrl": "/images/products/mystery-novel-box-set.jpg"
+  },
+  {
+    "name": "Learn Node.js in 30 Days",
+    "category": "Books",
+    "price": 34.5,
+    "stock": 11,
+    "description": "A beginner-friendly guide to Node.js and Express.",
+    "imageUrl": "/images/products/learn-node-js-in-30-days.jpg"
+  },
+  {
+    "name": "World Atlas",
+    "category": "Books",
+    "price": 39.0,
+    "stock": 5,
+    "description": "Updated maps of every country, with facts and photos.",
+    "imageUrl": "/images/products/world-atlas.jpg"
+  },
+  {
+    "name": "Children's Picture Book",
+    "category": "Books",
+    "price": 9.99,
+    "stock": 30,
+    "description": "A colorful bedtime story for ages 3 to 6.",
+    "imageUrl": "/images/products/children-s-picture-book.jpg"
+  },
+  {
+    "name": "Building Blocks Set",
+    "category": "Toys",
+    "price": 49.99,
+    "stock": 14,
+    "description": "500-piece creative building set for ages 6+.",
+    "imageUrl": "/images/products/building-blocks-set.jpg"
+  },
+  {
+    "name": "Remote Control Car",
+    "category": "Toys",
+    "price": 59.0,
+    "stock": 6,
+    "description": "Rechargeable car with a 50 m range.",
+    "imageUrl": "/images/products/remote-control-car.jpg"
+  },
+  {
+    "name": "Wooden Puzzle",
+    "category": "Toys",
+    "price": 15.0,
+    "stock": 0,
+    "description": "100-piece puzzle of a world map.",
+    "imageUrl": "/images/products/wooden-puzzle.jpg"
+  },
+  {
+    "name": "Plush Teddy Bear",
+    "category": "Toys",
+    "price": 19.99,
+    "stock": 35,
+    "description": "Soft and huggable, 30 cm tall.",
+    "imageUrl": "/images/products/plush-teddy-bear.jpg"
+  }
+]

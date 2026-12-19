@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "message": "Is this mouse compatible with a Mac?",
+    "product": "Wireless Mouse"
+  },
+  {
+    "name": "Ravi Kumar",
+    "email": "ravi@example.com",
+    "message": "When will the smart watch be back in stock?",
+    "product": "Smart Watch"
+  },
+  {
+    "name": "Demo User",
+    "email": "user@catalog.com",
+    "message": "Do the running shoes come in half sizes?",
+    "product": "Running Shoes"
+  },
+  {
+    "name": "Sam Lee",
+    "email": "sam@example.com",
+    "message": "What are your store hours on weekends?",
+    "product": null
+  },
+  {
+    "name": "Aisha Khan",
+    "email": "aisha@example.com",
+    "message": "Can I order 20 yoga mats for my studio at a bulk price?",
+    "product": "Yoga Mat"
+  },
+  {
+    "name": "Demo User",
+    "email": "user@catalog.com",
+    "message": "Is the rain jacket available in a larger size?",
+    "product": "Rain Jacket"
+  }
+]
