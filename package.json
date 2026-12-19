@@ -9,6 +9,7 @@
     "create-admin": "node scripts/createAdmin.js",
     "seed": "node scripts/seedProducts.js",
     "seed:users": "node scripts/seedUsers.js",
+    "images-to-db": "node scripts/imagesToDb.js",
     "sass": "sass scss/style.scss public/css/style.css --watch",
     "build:css": "sass scss/style.scss public/css/style.css --style=compressed",
     "test": "jest --runInBand"
@@ -28,6 +29,7 @@
     "express-session": "^1.19.0",
     "express-validator": "^7.3.2",
     "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0"
   },

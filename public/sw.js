@@ -2,7 +2,7 @@
 // Strategy: "network first, cache as backup" so users always see the latest
 // version when online, and the last saved copy when offline.
 
-const CACHE = 'catalog-v3';   // change the version to refresh saved files
+const CACHE = 'catalog-v5';   // change the version to refresh saved files
 
 // Files saved when the service worker is installed
 const PRECACHE = [
@@ -22,6 +22,7 @@ const PRECACHE = [
   '/js/contact.js',
   '/js/dashboard.js',
   '/images/placeholder.png',
+  '/images/map.jpg',
   '/images/icon-192.png',
   '/images/icon-512.png',
   '/manifest.json'
@@ -50,8 +51,10 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Only handle GET requests; never cache the API (data must be live and private)
-  if (request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
+  // Only handle GET requests; never cache the API (data must be live and private),
+  // except product images, which are public and don't change
+  const isImage = url.pathname.startsWith('/api/images/');
+  if (request.method !== 'GET' || (url.pathname.startsWith('/api/') && !isImage)) return;
 
   event.respondWith(
     fetch(request)

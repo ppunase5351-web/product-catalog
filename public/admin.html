@@ -76,9 +76,18 @@
                   <input id="pStock" type="number" min="0" step="1" class="form-control" v-model="form.stock">
                 </div>
                 <div class="form-group col-md-6">
-                  <label for="pImage">Image URL (optional)</label>
-                  <input id="pImage" class="form-control" v-model.trim="form.imageUrl"
-                         placeholder="/images/placeholder.png">
+                  <label for="pImage">Product image (optional)</label>
+                  <div class="d-flex align-items-center">
+                    <img :src="form.imageUrl || '/images/placeholder.png'" alt="Image preview"
+                         class="rounded border mr-3" style="width:96px;height:64px;object-fit:cover">
+                    <div class="flex-fill">
+                      <input id="pImage" type="file" class="form-control-file"
+                             accept="image/jpeg,image/png,image/webp,image/gif" @change="uploadImage">
+                      <small class="form-text text-muted">
+                        {{ uploading ? 'Uploading...' : 'JPG, PNG, WEBP or GIF, up to 2 MB' }}
+                      </small>
+                    </div>
+                  </div>
                 </div>
                 <div class="form-group col-12">
                   <label for="pDesc">Description</label>
@@ -86,7 +95,7 @@
                             maxlength="1000"></textarea>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary mr-2" :disabled="saving">
+              <button type="submit" class="btn btn-primary mr-2" :disabled="saving || uploading">
                 {{ saving ? 'Saving...' : 'Save product' }}
               </button>
               <button type="button" class="btn btn-outline-secondary" @click="closeForm">Cancel</button>

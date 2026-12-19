@@ -19,7 +19,8 @@ const app = Vue.createApp({
       form: emptyForm(),
       formErrors: [],
       notice: [],
-      saving: false
+      saving: false,
+      uploading: false
     };
   },
 
@@ -74,6 +75,39 @@ const app = Vue.createApp({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
 
+    // Upload the chosen file right away and keep the URL the server returns
+    async uploadImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      this.formErrors = [];
+      if (file.size > 2 * 1024 * 1024) {
+        this.formErrors = ['Image must be 2 MB or smaller'];
+        event.target.value = '';
+        return;
+      }
+
+      const formData = new FormData();          // file uploads use FormData, not JSON
+      formData.append('image', file);
+
+      this.uploading = true;
+      try {
+        const res = await fetch('/api/images', {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin'            // send the admin's session cookie
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Upload failed');
+        this.form.imageUrl = data.url;          // e.g. /api/images/6763a1f2...
+      } catch (err) {
+        this.formErrors = [err.message];
+        event.target.value = '';
+      } finally {
+        this.uploading = false;
+      }
+    },
+
     closeForm() {
       this.showForm = false;
       this.formErrors = [];
@@ -92,6 +126,7 @@ const app = Vue.createApp({
     },
 
     async saveProduct() {
+      if (this.uploading) return;               // wait for the image upload to finish
       if (!this.validate()) return;
 
       const body = { ...this.form, price: Number(this.form.price), stock: Number(this.form.stock) };

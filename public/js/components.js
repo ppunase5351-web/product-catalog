@@ -90,7 +90,7 @@ const AppBreadcrumb = {
   `
 };
 
-// ===== Validation / message box (the dashed box in the wireframes) =====
+// ===== Validation / message box (the dashed box ) =====
 const MessageBox = {
   props: {
     type: { type: String, default: 'error' },     // 'error' or 'success'

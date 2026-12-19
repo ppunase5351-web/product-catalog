@@ -56,6 +56,7 @@ app.use(passport.session());
 app.use('/api/products', require('./routes/products'));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/inquiries', require('./routes/inquiries'));
+app.use('/api/images', require('./routes/images'));
 
 // Unknown API route
 app.use('/api', (req, res) => {

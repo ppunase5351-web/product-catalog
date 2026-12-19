@@ -2,6 +2,7 @@ const express = require('express');
 const passport = require('passport');
 const router = express.Router();
 const User = require('../models/User');
+const Inquiry = require('../models/Inquiry');
 
 // SIGNUP – POST /api/auth/signup
 router.post('/signup', async (req, res) => {
@@ -18,6 +19,13 @@ router.post('/signup', async (req, res) => {
     }
 
     const user = await User.create({ name, email, password }); // always role "user"
+
+    // Link inquiries this person sent earlier as a guest with the same email,
+    // so they also appear on the new user's "My Inquiries" dashboard
+    await Inquiry.updateMany(
+      { email: user.email, user: { $exists: false } },
+      { $set: { user: user._id } }
+    );
 
     // Log the new user in right away
     req.login(user, err => {

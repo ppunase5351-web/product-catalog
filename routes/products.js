@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Product = require('../models/Product');
 const { isAdmin } = require('../middleware/auth');
+const { deleteImageByUrl } = require('./images');
 
 // Escape special characters so user input is treated as plain text in a regex
 function escapeRegex(text) {
@@ -103,11 +104,18 @@ router.post('/', isAdmin, async (req, res) => {
 // UPDATE – PUT /api/products/:id (admin only)
 router.put('/:id', isAdmin, async (req, res) => {
   try {
+    const before = await Product.findById(req.params.id);
+    if (!before) return res.status(404).json({ error: 'Product not found' });
+
     const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
       returnDocument: 'after',  // return the updated document
       runValidators: true  // apply schema rules on update too
     });
     if (!product) return res.status(404).json({ error: 'Product not found' });
+
+    // A new image replaced the old one: delete the old image from GridFS
+    if (before.imageUrl !== product.imageUrl) await deleteImageByUrl(before.imageUrl);
+
     res.json(product);
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -119,6 +127,7 @@ router.delete('/:id', isAdmin, async (req, res) => {
   try {
     const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) return res.status(404).json({ error: 'Product not found' });
+    await deleteImageByUrl(product.imageUrl);   // remove its image from GridFS too
     res.json({ message: 'Product deleted' });
   } catch (err) {
     res.status(400).json({ error: 'Invalid product ID' });
